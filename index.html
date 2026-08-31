@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search public GitHub profiles and browse all of their public repositories.">
+  <title>GitHunt — GitHub User Explorer</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <header class="shell site-header">
+    <a class="brand" href="index.html" aria-label="GitHunt home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+      </span>
+      GitHunt
+    </a>
+    <div class="header-note"><span class="live-dot"></span><span>Public GitHub data only</span></div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div>
+        <p class="eyebrow">Developer discovery</p>
+        <h1 id="pageTitle">Find the code.<span>Meet the creator.</span></h1>
+        <p class="hero-copy">Enter an exact GitHub username to explore its public profile and repositories. No GitHub account or sign-in is required.</p>
+      </div>
+
+      <div class="search-panel">
+        <form id="searchForm" class="search-form" role="search" novalidate>
+          <div class="input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+            <label for="username" class="visually-hidden">GitHub username</label>
+            <input id="username" name="username" type="search" placeholder="Enter an exact GitHub username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39" aria-describedby="searchHelp" required>
+          </div>
+          <button id="searchButton" class="search-button" type="submit">
+            <span>Explore</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+        </form>
+        <div id="searchHelp" class="search-hint">
+          <span>Press Enter or Explore to search</span>
+          <span id="rateLimit" class="rate-limit">GitHub public API</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <section id="results" class="results" aria-live="polite" aria-busy="false" hidden>
+      <article id="profileCard" class="profile-card"></article>
+
+      <section class="repositories" aria-labelledby="reposTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">The work</p>
+            <h2 id="reposTitle" class="section-title">Public repositories</h2>
+          </div>
+          <div class="section-tools">
+            <span id="repoCount" class="repo-count" aria-label="Repository count">0</span>
+            <label for="sortRepos" class="visually-hidden">Sort repositories</label>
+            <select id="sortRepos">
+              <option value="updated-desc">Recently updated</option>
+              <option value="full_name-asc">Name A–Z</option>
+              <option value="created-desc">Newest created</option>
+              <option value="created-asc">Oldest created</option>
+            </select>
+          </div>
+        </div>
+        <div id="repoStatus" class="repo-status" role="status" aria-live="polite"></div>
+        <div id="repoGrid" class="repo-grid"></div>
+        <nav id="pagination" class="pagination" aria-label="Repository pages"></nav>
+      </section>
+    </section>
+
+    <section id="welcome" class="welcome" aria-label="How to begin">
+      <span class="welcome-number">01</span>
+      <div>
+        <h2>Start with a GitHub username</h2>
+        <p>Try a public account such as <button class="example-user" type="button" data-username="octocat">octocat</button> or enter another exact username above.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>Built with public GitHub data · <span id="year"></span></span>
+    <div class="footer-links">
+      <a href="tests/test.html">Run tests</a>
+      <a href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer">GitHub REST API documentation ↗</a>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">JavaScript is required to search GitHub profiles.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHunt automated tests</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0d0d0c; color: #f7f7f2; }
+    body { width: min(880px, calc(100% - 32px)); margin: 48px auto; }
+    a { color: #c7f464; }
+    h1 { margin-bottom: 8px; }
+    .summary { margin: 24px 0; padding: 18px; border: 1px solid #30302d; border-radius: 14px; background: #161615; }
+    .summary.pass { border-color: #63822e; }
+    .summary.fail { border-color: #a33c30; }
+    #testResults { display: grid; gap: 8px; padding: 0; list-style: none; }
+    #testResults li { padding: 12px 14px; border-radius: 10px; background: #161615; }
+    #testResults .pass::before { content: "✓ "; color: #c7f464; }
+    #testResults .fail::before { content: "✕ "; color: #ff806f; }
+    #fixture { display: none; }
+  </style>
+  <script defer src="../js/utils.js"></script>
+  <script defer src="../js/api.js"></script>
+</head>
+<body>
+  <a href="../index.html">← Back to GitHunt</a>
+  <h1>Automated tests</h1>
+  <p>These tests run entirely in the browser with mocked GitHub responses; they do not consume API requests.</p>
+  <div id="testSummary" class="summary" role="status">Running tests…</div>
+  <ol id="testResults"></ol>
+
+  <div id="fixture" aria-hidden="true">
+    <form id="searchForm"><input id="username"><button id="searchButton"><span></span></button></form>
+    <div id="status"></div><section id="results"></section><section id="welcome"></section>
+    <article id="profileCard"></article><div id="repoStatus"></div><div id="repoGrid"></div>
+    <span id="repoCount"></span><nav id="pagination"></nav><select id="sortRepos"><option value="updated-desc"></option></select>
+    <span id="rateLimit"></span>
+  </div>
+
+  <script defer src="../js/ui.js"></script>
+  <script defer src="test.js"></script>
+</body>
+</html>
